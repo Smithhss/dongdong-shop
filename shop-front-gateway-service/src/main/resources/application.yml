@@ -1,0 +1,61 @@
+server:
+  port: 10011
+spring:
+  application:
+    name: shop-front-gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    gateway:
+      # 。。。
+      globalcors: # 全局的跨域处理
+        add-to-simple-url-handler-mapping: true # 解决options请求被拦截问题
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns: # 允许哪些网站的跨域请求
+              - "*"
+            allowedMethods: # 允许的跨域ajax的请求方式
+              - "GET"
+              - "POST"
+              - "DELETE"
+              - "PUT"
+              - "PATCH"
+              - "OPTIONS"
+            allowedHeaders: "*" # 允许在请求中携带的头信息
+            allowCredentials: true # 是否允许携带cookie
+            maxAge: 360000 # 这次跨域检测的有效期
+      # 是否和服务注册与发现组件结合，设置为 true 后可以直接使用应用名称调用服务
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true # 服务名称转成小写
+      routes:
+        - id: shop-goods-service
+          uri: lb://shop-goods-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/brand/**, /spec/**, /typeTemplate/**, /item/**, /dept/**, /goods/**, /content/**
+        - id: shop-operator-service
+          uri: lb://shop-operator-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/operator/**
+        - id: shop-seller-service
+          uri: lb://shop-seller-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/seller/**
+        - id: shop-sso-service
+          uri: lb://shop-sso-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/sso/**
+        - id: shop-sms-service
+          uri: lb://shop-sms-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/sms/**
+        - id: shop-user-service
+          uri: lb://shop-user-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/user/**
+        - id: shop-cart-service
+          uri: lb://shop-cart-service # 路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/cart/**

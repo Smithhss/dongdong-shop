@@ -1,0 +1,9 @@
+1. 分页和条件查询  -- tb_spec表
+2. 删除操作  --- 两张表  tb_spec   tb_spec_option   --事务
+
+4. 添加操作 -- 两张表   tb_spec, tb_spec_option
+   先添加tb_spce表， 返回自增的id，再添加option表
+
+5. 修改操作
+    5.1 编辑(修改)的回显操作 -- 根据specId 查询tb_spec,  tb_spec_option表
+    5.2 修改操作：  先修改tb_spec表， 再跟新tb_spec_option -- 先根据spec_id删除，再添加

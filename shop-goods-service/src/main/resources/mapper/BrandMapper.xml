@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cjc.mapper.BrandMapper">
+
+    <resultMap id="brandMap" type="com.cjc.pojo.Brand">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="firstChar" column="first_char"/>
+    </resultMap>
+
+
+    <!--    void addBrand(Brand brand)
+        useGeneratedKeys="true"
+    -->
+    <insert id="addBrand" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into tb_brand(name,first_char) values(#{name},#{firstChar})
+    </insert>
+
+
+<!--    List<Brand> queryAllBrand();-->
+    <select id="queryAllBrand" resultMap="brandMap">
+        select * from tb_brand
+    </select>
+
+
+<!--    Brand queryBrandById(Long id);-->
+    <select id="queryBrandById" resultMap="brandMap">
+        select * from tb_brand where id = #{alskd}
+    </select>
+
+    <sql id="brandSql">
+        <where>
+            <if test="name!=null and name!=''">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="firstChar!=null and firstChar!=''">
+                and first_char like concat('%',#{firstChar},'%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="queryAllBrandByParams" resultMap="brandMap">
+        select * from tb_brand
+        <include refid="brandSql"/>
+    </select>
+
+    <!--    void updateBrand(Brand brand);-->
+    <update id="updateBrand">
+        update tb_brand set name = #{name},first_char = #{firstChar} where id = #{id}
+    </update>
+
+<!--    void deleteBrand(Long id);-->
+    <delete id="deleteBrand">
+        delete from tb_brand where id = #{id}
+    </delete>
+
+<!--    void deleteBrandByIds(@Param("ids") List<Long> ids);
+    默认情况下，mybatis会把集合存入map中：
+        如果参数是集合，key的默认值就是list: ids
+        如果参数是数组，key的默认值就是array: ids
+        也可以手动指定key的值  @Param("ids");  ids:  ids
+-->
+    <delete id="deleteBrandByIds">
+        delete from tb_brand where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
